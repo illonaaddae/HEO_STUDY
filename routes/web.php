@@ -23,8 +23,8 @@ Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('l
 Route::get('/logout',[AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
 
-Route::get('/dashboard', [starter::class, 'index'])->name('dashboard_president')->middleware(['auth']);
-Route::get('/user/{id}', [starter::class, 'show'])->name('user.show')->middleware(['auth']);
+Route::get('/dashboard', [starter::class, 'index'])->name('dashboard_president')->middleware(['auth', 'can:view-students']);
+Route::get('/user/{id}', [starter::class, 'show'])->name('user.show')->middleware(['auth', 'can:view-students']);
 
 
 Route::get('/', function () {
