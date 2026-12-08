@@ -26,4 +26,18 @@ class StudentAccessTest extends TestCase
             $this->actingAs($user)->get('/user/1')->assertOk();
         }
     }
+
+    public function test_login_redirects_by_role(): void
+    {
+        $president = User::factory()->create(['role' => 'president']);
+        $prOfficer = User::factory()->create(['role' => 'pr_officer']);
+
+        $this->post('/login', ['email' => $president->email, 'password' => 'password'])
+            ->assertRedirect('/dashboard');
+        $this->post('/logout');
+        auth()->logout();
+
+        $this->post('/login', ['email' => $prOfficer->email, 'password' => 'password'])
+            ->assertRedirect('/home');
+    }
 }
