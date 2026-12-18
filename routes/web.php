@@ -19,7 +19,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 
 
 Route::get('/login', [AuthenticatedSessionController::class, 'create']);
-Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login');
+Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login')->middleware('throttle:login');
 Route::get('/logout',[AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
 
@@ -40,7 +40,7 @@ Route::prefix('student')->group(function () {
 });
 
 Route::get('/student/registration', [starter::class, 'std_reg'])->name('std_reg');
-Route::post('/reg/submit', [starter::class, 'std_reg_store'])->name('reg_submit');
+Route::post('/reg/submit', [starter::class, 'std_reg_store'])->name('reg_submit')->middleware('throttle:registration');
 Route::get('/reg/successful', [starter::class, 'successfull'])->name('reg_successfull');
 
 
